@@ -1,0 +1,22 @@
+Node service
+  PASS 4 grants + replay | 6 refusals | 5 bindings | 25 invalid inputs | 232 one-bit changes | agency isolation
+  PASS 42 state/storage refusals | time boundaries | private note variation | missing store
+  PASS stop scope, expiry, replay and prior use | identical unavailable replies across commit boundary
+PASS Node / Node | 30 paired starts, both role orders | repeat, final unit, stop
+  OBSERVE above fixture allowance | UNAVAILABLE
+  OBSERVE empty grant identifier | UNAVAILABLE
+  OBSERVE ambiguous matching grants | UNAVAILABLE
+  OBSERVE delayed decision | UNAVAILABLE
+  LIMIT restored snapshot permits repeat use
+Frozen Python service
+  PASS 4 grants + replay | 6 refusals | 5 bindings | 25 invalid inputs | 232 one-bit changes | agency isolation
+  PASS 42 state/storage refusals | time boundaries | private note variation | missing store
+  PASS stop scope, expiry, replay and prior use | identical unavailable replies across commit boundary
+PASS Python / Python | 30 paired starts, both role orders | repeat, final unit, stop
+PASS Node / Python | 30 paired starts, both role orders | repeat, final unit, stop
+  OBSERVE above fixture allowance | STATUS IN_REVIEW
+  OBSERVE empty grant identifier | STATUS IN_REVIEW
+  OBSERVE ambiguous matching grants | STATUS IN_REVIEW
+  OBSERVE delayed decision | STATUS IN_REVIEW
+  LIMIT restored snapshot permits repeat use
+RESEARCH ONLY | unresolved limits block equivalence and deployment
