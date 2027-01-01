@@ -1,0 +1,7 @@
+PASS incomplete, refuse-all, retrying and fabricated result sets rejected
+PASS 40 vectors per client | Python and Node.js | exact requests, call counts and typed results
+PASS 24 invalid direct frames plus missing context | no client checks required
+PASS 37 trusted-state and missing-table refusals | time boundaries and missing store
+PASS 30 races with separate SQLite connections | repeat, shared limit and stop
+PASS interruption before and after commit | early and late stop | no automatic retry
+LIMIT restored state can repeat a release | clients cannot authenticate a substituted transport
