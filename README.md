@@ -1,0 +1,25 @@
+# Open Research
+
+## Choose, Check and Stop
+
+How can people agree to one useful interaction, check exactly what it allows and walk away without becoming permanent contacts?
+
+A buyer asks for one price. The seller needs a way to reply. Neither needs to join a shared directory, exchange phone numbers or open a permanent inbox.
+
+### Research by feature
+
+| Feature | Current finding | Next evidence needed |
+| --- | --- | --- |
+| [First contact](features/first-contact/README.md) · Phase 10 | A direct, mutual check can connect a particular encounter to one exchange under explicit assumptions. A remote stranger's own claims cannot establish an independent identity. | An accessible test with neighbouring pairs on separate devices |
+
+### Working rules
+
+1. **Choose** how to be recognised, who may act and what to share.
+2. **Check** the participant, action, destination and remaining permission when the action takes effect.
+3. **Stop** future use of a permission you issued. Explain when closure is pending and what has already happened.
+
+### How to record progress
+
+Keep each question, proposed rule, experiment, evidence and open decisions together under `features/<feature>/`. Link related features instead of copying their specifications. Use phase numbers and dates within each feature to distinguish revisions. Document failures alongside successes and separate what a program measured from what a person would have to judge.
+
+Research drafts only. No live service, identity certification or production security assurance.
