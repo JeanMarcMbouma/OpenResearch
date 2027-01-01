@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Would you send first? · Open Research 15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ee;color:#112e43;font:17px/1.5 system-ui,sans-serif}main{max-width:940px;padding:30px 24px;margin:auto}header,footer,.actions,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;font-size:.82rem;border-bottom:1px solid #b5c8c6;padding-bottom:14px}header b,.k{font-size:.75rem;letter-spacing:.14em;color:#066960;text-transform:uppercase}h1{font:normal clamp(2.2rem,6vw,4rem)/1.07 Georgia,serif;letter-spacing:-.045em;margin:30px 0 12px}p{margin:0 0 16px}#game{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 16px}.panel{border:1px solid #b5c8c6;border-radius:14px;overflow:hidden;background:white}.panel h2{font-size:1.1rem;margin:14px 20px}.design{height:76px}.numbers{display:flex;justify-content:space-between;gap:14px;padding:17px 20px;font-size:.87rem}.numbers strong{display:block;font-size:1.4rem}button,select{font:inherit;font-size:1rem;min-height:44px;padding:9px 16px;border-radius:9px;border:1px solid #476173;color:inherit;background:transparent;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #d38b1e;outline-offset:3px}button.primary{background:#a6ebcd;color:#10344a;border:0;font-weight:650}button:hover{box-shadow:0 0 0 2px #3b978b}button:disabled{opacity:.55;cursor:default;box-shadow:none}.action{background:#11334b;color:white;padding:24px;border-radius:14px}.action .k{color:#a6ebcd}.action h2{margin:6px 0 10px;line-height:1.25;font-size:1.4rem}.action button:not(.primary){border-color:#aac5cc}.tabs{gap:22px}label{font-size: .9rem;display:flex;align-items:center;gap:8px}footer{border-top:1px solid #b5c8c6;margin:22px 0 0;border-bottom:0;padding-top:18px}footer p{max-width:580px;margin:0}svg{width:100%;height:100%;display:block}.preview{max-width:96px;float:right;margin:0 0 10px 16px}.actions{clear:both;padding-top:10px}.hint{color:#3d5969;max-width:760px}@media(max-width:610px){main{padding:20px 16px}#game{gap:8px}.numbers{padding:10px;display:block}.numbers strong{font-size:1.1rem;display:inline;margin-right:5px}.panel h2{margin:10px}.tabs{gap:8px}.action{padding:18px}.preview{max-width:70px}.design{height:56px}.k,header b{letter-spacing:.06em}}
+</style></head><body><main>
+<header><b>Open Research &nbsp; / &nbsp; 15</b><span>Offline rehearsal</span></header>
+<h1>Would you send first?</h1>
+<p class="hint">Two designers swap patterns for a blue mug. Play both sides with sample tiles. Either can leave after receiving a design. No files or messages leave this page.</p>
+<div class="tabs">
+<label>First sender <select id="first"><option>A</option><option>B</option></select></label>
+<label>A’s total limit <select id="capA"></select></label>
+<label>B’s total limit <select id="capB"></select></label>
+</div>
+<div id="game"></div>
+<section class="action"><div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="actions"><button class="primary" id="send"></button><button id="stop">Stop the exchange</button></div></section>
+<footer><p>Each strip shows a designer’s first pattern. “Released” includes anything the other person could copy. This rehearsal resets on reload. The database experiment tests persistent limits separately.</p><button id="reset">New rehearsal</button></footer>
+</main>
+<script>
+const tiles={"A": ["0001100000122100012332101230032112300321012332100012210000011000", "1110000101020201101222100023332000233320101222100102020111100001", "2020202002020202111111110300030030303030000300031111111102020202"], "B": ["0001100000100100010330101030030103022030302002030201102020100102", "1111111110000001102222011023320110233201102222011000000111111111", "3300003330222203020110200210012002100120020110203022220333000033"]}, palette=["#f5f2df", "#133858", "#13817d", "#eea452"];
+const $=id=>document.getElementById(id);
+for(const k of ['capA','capB'])for(let n=0;n<=3;n++)$(k).add(new Option(n,n,n===3,n===3));
+function pattern(tile,n){
+ let a='<svg aria-hidden="true" viewBox="0 0 '+8*n+' 8" preserveAspectRatio="none" shape-rendering="crispEdges">';
+ for(let i=0;i<n;i++)[...tile].forEach((p,j)=>a+='<rect width="1" height="1" x="'+(8*i+j%8)+'" y="'+Math.floor(j/8)+'" fill="'+palette[p]+'"/>');
+ return a+'</svg>'
+}
+let turn,stage,sent,kept;
+const controls=['first','capA','capB'];
+function reset(){turn=0;stage='offer';sent={A:0,B:0};kept={A:0,B:0};controls.forEach(k=>$(k).disabled=false);render()}
+function render(){
+ const from=(turn%2?($('first').value==='A'?'B':'A'):$('first').value),to=from==='A'?'B':'A';
+ const cap=k=>Number($('cap'+k).value);
+ $('game').innerHTML=['A','B'].map(k=>'<article class="panel"><h2>Designer '+k+'</h2><div class="design">'+pattern(tiles[k][0],5)+'</div><div class="numbers"><div><strong>'+sent[k]+' / '+cap(k)+'</strong> Released</div><div><strong>'+kept[k]+'</strong> Kept</div></div></article>').join('');
+ const end=stage==='stop'||(stage==='offer'&&sent[from]>=cap(from));
+ let title='',body='',button='',preview='';
+ if(end){
+   title=stage==='stop'?'Exchange stopped':'Designer '+from+' reached their limit';
+   body='A released '+sent.A+' and kept '+kept.A+'. B released '+sent.B+' and kept '+kept.B+'. Released work cannot be recalled. A matching count says nothing about equal value.';
+ }else{
+   const tile=tiles[from][sent[from]-(stage==='review'?1:0)];
+   preview='<div class="preview" style="width:86px;height:86px" aria-hidden="true">'+pattern(tile,1)+'</div>';
+   if(stage==='offer'){
+     title='Designer '+from+', release pattern '+(sent[from]+1)+'?';
+     body=to+' can keep or copy it even if they give you nothing in return. This uses one of your '+(cap(from)-sent[from])+' remaining releases.';
+     button='Release one tile as '+from;
+   }else{
+     title='Designer '+to+', is this useful on its own?';
+     body=from+' has already given up this design. Keeping it counts only as your judgement of usefulness. It sends nothing back and never increases your total limit.';
+     button='Keep as '+to;
+   }
+ }
+ $('notice').innerHTML=preview+'<div class="k">'+(end?'Outcome':stage==='offer'?'Choose before sharing':'Inspect the tile')+'</div><h2>'+title+'</h2><p>'+body+'</p>';
+ $('send').textContent=button;$('send').hidden=end;$('stop').hidden=end;
+ $('send').onclick=()=>{controls.forEach(k=>$(k).disabled=true);if(stage==='offer'){sent[from]++;stage='review'}else{kept[to]++;turn++;stage='offer'}render();if($('send').hidden)$('reset').focus()};
+}
+$('stop').onclick=()=>{stage='stop';controls.forEach(k=>$(k).disabled=true);render();$('reset').focus()};
+$('reset').onclick=()=>{reset();$('first').focus()};
+controls.forEach(k=>$(k).onchange=reset);reset();
+</script></body></html>
