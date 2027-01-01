@@ -1,0 +1,27 @@
+B1 4 to 3 strips
+  Strip 1 | 56 + 29 + 15 = 100
+  Strip 2 | 52 + 33 + 15 = 100
+  Strip 3 | 46 + 39 + 15 = 100
+A1 4 to 3 strips
+  Strip 1 | 66 + 18 + 16 = 100
+  Strip 2 | 48 + 29 + 23 = 100
+  Strip 3 | 44 + 40 + 16 = 100
+B2 4 to 3 strips
+  Strip 1 | 50 + 27 + 23 = 100
+  Strip 2 | 48 + 31 + 21 = 100
+  Strip 3 | 46 + 29 + 25 = 100
+A2 4 to 3 strips
+  Strip 1 | 45 + 28 + 27 = 100
+  Strip 2 | 44 + 38 + 18 = 100
+  Strip 3 | 42 + 29 + 29 = 100
+B3 4 to 3 strips
+  Strip 1 | 61 + 20 + 19 = 100
+  Strip 2 | 59 + 24 + 17 = 100
+  Strip 3 | 52 + 27 + 21 = 100
+A3 4 to 3 strips
+  Strip 1 | 62 + 25 + 13 = 100
+  Strip 2 | 58 + 27 + 15 = 100
+  Strip 3 | 42 + 30 + 28 = 100
+6 receipts rechecked locally | 24 altered inputs refused
+First fit decreasing 24 | delivered 18 | local enumeration 18
+All six redundant layouts refused with the improved baseline. Use the local solution.
