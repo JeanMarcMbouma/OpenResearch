@@ -12,6 +12,11 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 | --- | --- | --- |
 | [First contact](features/first-contact/README.md) · Phase 10 | A direct, mutual check can connect a particular encounter to one exchange under explicit assumptions. A remote stranger's own claims cannot establish an independent identity. | An accessible test with neighbouring pairs on separate devices |
 | [Remote evidence](features/remote-evidence/README.md) · Phase 11 | The key in a chosen offer can authorise one quote. A fresh change on a separately observed display establishes an event. Both can happen while someone else is typing. | Test whether people distinguish the offer, the observed event and the operator |
+| [Corroboration](features/corroboration/README.md) · Phase 12 | Multiple views can rule out a shared mistake within one encounter. Hidden common control can still fool the check. | Test whether people can identify a shared source before they rely on agreement |
+| [Source independence](features/source-independence/README.md) · Phase 13 | Controlling a shutter can test a specific dependency. The same observations can come from one controller or several. A detailed test record can reveal the setup. | Compare a physical fixture and a remote simulation with the same visible result |
+| [One unverified quote](features/limited-quote/README.md) · Phase 14 | Even when every source lies, the buyer can compare one stated amount privately. The inbox can limit its effects. It cannot guarantee the offer or the buyer's judgement. | Test whether people mistake a budget calculation for an endorsement |
+| [Bounded barter](features/bounded-barter/README.md) · Phase 15 | Two people can swap useful pieces if each can tolerate the worst interruption. A limit on total releases protects against mistaken judgements of value. | Test whether people understand total exposure after a plausible but worthless return |
+| [Progressive exchange](features/progressive-exchange/README.md) · Phase 16 | Each accepted design can be exported immediately. Protecting both final pieces stops a three-for-three swap after two each. | Test whether both people prefer the result to working alone on separate devices |
 
 ### Working rules
 

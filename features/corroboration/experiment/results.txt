@@ -1,0 +1,37 @@
+Event | cases | two matches accepted | cause check accepted
+absent | 20240 | 1200 | 0
+seen | 20240 | 5488 | 1704
+PASS unjustified failure bound blocks by default
+PASS losing the bound retracts support
+PASS overlapping pairs need a third view
+PASS 100 mirrors still share one feed
+PASS all orderings of matches, repeat and contradiction stop
+PASS duplicate reports collapse
+PASS unknown dependencies add no support
+PASS 100 unselected aliases add no support
+PASS unselected chatter cannot veto
+PASS missing view is not a contradiction
+PASS new shared map retracts support
+PASS selected contradiction blocks
+PASS reject mismatched attempt
+PASS reject mismatched agreement
+PASS reject mismatched display
+PASS reject mismatched marker
+PASS cutoff and cleanup
+PASS clock reversal closes
+PASS offer=True consent=True
+PASS offer=True consent=False
+PASS offer=False consent=True
+PASS offer=False consent=False
+PASS withdrawal clears and cannot reopen
+PASS no inherited support
+LIMIT hidden common operator | blank display accepted
+LIMIT two simultaneous failures | blank display accepted
+Synthetic candidate counts after joining clues [8, 4, 2, 1]
+EXCHANGE separate views | one price
+EXCHANGE common source discovered | withheld
+EXCHANGE contradiction | withheld
+EXCHANGE declined | withheld
+EXCHANGE lost readiness | withheld
+EXCHANGE closure first | closed
+EXCHANGE delivery first | already delivered
