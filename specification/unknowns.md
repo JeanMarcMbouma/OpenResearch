@@ -1,0 +1,47 @@
+# Open questions and release blockers
+
+## 11 / Open questions / Before handling restricted records
+
+This register is informative. The roles below are proposed reviewers. No appointments or risk acceptance are implied. All entries are open. An unresolved blocker keeps the relevant operation disabled. Evidence should be linked to a new decision record with the date, reviewer, requirement, exact version and residual risk.
+
+### U01. Can a service reach the data another way?
+
+**Blocks deployment · Platform security · C02–C04.** Inventory the actual runtime identity, data stores, legacy routes, search indexes, support tools and backups. Require a permissions review and tests demonstrating that only the narrow route succeeds. Revisit whenever a route or service account changes.
+
+### U02. Who establishes a trusted interaction?
+
+**Blocks deployment · Identity and accessibility · C02, C05–C07, B03.** Select the issuing authority, assurance levels and supported transport. Demonstrate rejection of wrong-service and wrong-session replies and a safe alternative when the normal device or representative is compromised. Revisit before the first connected prototype. A substituted transport fooled the lab client.
+
+### U03. Can disaster recovery repeat a release?
+
+**Blocks deployment · Reliability engineering · C09–C10, C14.** Demonstrate continuity across backup restoration, failover, concurrent regions, stalled commits and clock uncertainty. Define the maximum decision age and acceptable pause. Revisit before selecting the production store. The lab’s restored snapshot permitted a second release.
+
+### U04. What does one status reveal?
+
+**Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.
+
+### U05. Who can change the rules?
+
+**Blocks deployment · Service owner and independent assurance · C17–C20.** Decide who can approve policy, audit exceptions, certify builds, retire versions and respond to defects. Demonstrate that one application maintainer cannot disable checks, change evidence or promote an unreviewed image. Revisit before any release pipeline is trusted.
+
+## 12 / Open questions / Before extending the scope
+
+### U06. What happens to people who cannot self-serve?
+
+**Blocks a public rollout · Service design and safeguarding · C05–C07, C12–C14.** Test the legitimate task and safe exit with assistive technology, shared devices, coercion, lost access and assisted service. Establish a review and redress process. Revisit before a supervised user study and before any recovery profile.
+
+### U07. Can a second language preserve the service semantics?
+
+**Blocks each additional authority or binding · SDK maintainers · C08–C10, C18–C20.** Reproduce the complete state and fault suite through a second independently built service. Compare accepted bytes, denials, state transitions, errors and concurrent outcomes. Two tested clients currently share one resource model. Revisit before publishing an SDK or compatibility claim.
+
+### U08. When may staff or another agency act?
+
+**Blocks delegation, analytics and exports · Institutional governance · C01–C06, C11, C15.** Establish purpose, authority, onward-use limits, oversight and recipient controls. Demonstrate that combining legitimate fragments cannot silently authorise a bulk export. Revisit whenever a new consumer or data purpose is proposed.
+
+### U09. Can money or an external change be committed safely?
+
+**Blocks payments and external writes · Banking and operations · C09–C14.** Test attempt-specific reconciliation with a real executor in an authorised sandbox. Distinguish a repeated obligation from an independent equal payment. Verify human escalation, freezes and notice delivery. Revisit before drafting a write profile. A new request ID cannot decide whether a debt is genuine.
+
+### U10. How will we know risk actually fell?
+
+**Blocks claims of effectiveness · Independent evaluation · A01–A03.** Compare ordinary integrations with the restricted operation using the same synthetic tasks. Measure unauthorised disclosures, overly broad permissions, legitimate refusals, accessibility, setup effort and time to repair a defect across runtimes. Revisit after the first independent implementation. Passing examples cannot estimate the rate of real incidents.

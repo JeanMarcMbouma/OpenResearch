@@ -6,6 +6,12 @@ How can people agree to one useful interaction, check exactly what it allows and
 
 A buyer asks for one price. The seller needs a way to reply. Neither needs to join a shared directory, exchange phone numbers or open a permanent inbox.
 
+### Security layer · Draft 0.1
+
+[Read the specification and run the lab](specification/README.md) · [Printable draft](specification/Choose-Check-Stop-0.1.pdf) · [Open questions](specification/unknowns.md)
+
+What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. The draft includes two language adapters, a synthetic resource service and evidence that still blocks production use.
+
 ### Research by feature
 
 | Feature | Current finding | Next evidence needed |

@@ -1,0 +1,41 @@
+{
+  "profile": "CCS/0.1 CASE-STATUS/1",
+  "exampleRequest": "CCS/0.1 CASE-STATUS/1 C-0001\n",
+  "unavailable": "UNAVAILABLE\n",
+  "positive": [
+    ["north", "s1", "d1", "C-0001", "IN_REVIEW"],
+    ["other-owner", "s2", "d2", "C-0002", "DECIDED"],
+    ["south-same-reference", "s3", "d3", "C-0001", "RECEIVED"],
+    ["other-channel-same-owner", "s4", "d4", "C-0001", "IN_REVIEW"]
+  ],
+  "negative": [
+    ["wrong-owner", "s1", "d1", "C-0002"],
+    ["other-owner-inverse", "s2", "d2", "C-0001"],
+    ["owned-without-grant", "s1", "d1", "C-0003"],
+    ["missing-record", "s1", "d1", "C-9999"],
+    ["wrong-destination", "s1", "d4", "C-0001"],
+    ["unknown-session", "absent", "d1", "C-0001"]
+  ],
+  "badReferences": [
+    null, false, 1, ["C-0001"], {"ref":"C-0001"}, "", "*", "C-000", "C-00001",
+    "C-0001\n", "C-0001\u0000", "c-0001", " C-0001", "C-０００１", "C-0001,C-0002",
+    "C-0001 fields=*", "C-0001\r\n", "C-0001\u2028"
+  ],
+  "badRequests": [
+    "", "CCS/0.0 CASE-STATUS/1 C-0001\n", "CCS/0.2 CASE-STATUS/1 C-0001\n",
+    "CCS/0.1 CASE-STATUS/2 C-0001\n", "CCS/0.1 CASE-STATUS/1 C-0001",
+    "CCS/0.1 CASE-STATUS/1 C-0001\r\n", "CCS/0.1 CASE-STATUS/1 C-0001\n\n",
+    "CCS/0.1 CASE-STATUS/1 C-0001 fields=all\n", "CCS/0.1 CASE-STATUS/1 C-0001 admin=true\n",
+    "CCS/0.1 CASE-STATUS/1 C-0001 agency=S\n", "CCS/0.1 CASE-STATUS/1 C-0001 purpose=export\n",
+    "CCS/0.1 CASE-STATUS/1 C-0001 callback=other\n", "CCS/0.1 CASE-STATUS/1 *\n",
+    "CCS/0.1 CASE-STATUS/1 C-0001\nCCS/0.1 CASE-STATUS/1 C-0001\n",
+    "CCS/0.1 CASE-STATUS/1 C-０００１\n", "CCS/0.1 CASE-STATUS/1 C-0001\u0000\n",
+    "CCS/0.1 CASE-EXPORT/1 C-0001\n", "CCS/0.1 CASE-STATUS/1  C-0001\n",
+    "CCS/0.1 CASE-STATUS/1 C-0001 role=staff\n", "CCS/0.1 CASE-STATUS/1 C-0001 verified=true\n"
+  ],
+  "badReplies": [
+    null, "", "STATUS RECEIVED", "STATUS received\n", "STATUS IN_REVIEW\r\n",
+    "STATUS DECIDED extra\n", "STATUS DECIDED\nPRIVATE-N1", "STATUS APPROVED\n",
+    "STATUS IN_REVIEW\nSTATUS DECIDED\n", "ALLOW\n", "STATUS IN_REVIEW\u0000\n"
+  ]
+}
