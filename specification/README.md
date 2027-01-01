@@ -12,6 +12,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 18](../features/enforcement-portability/README.md) compares an independent Node.js authority with the original and revised Python lab. It records four differences, clarifies test limits and preserves the original run. The 0.1 text and PDF describe the initial study. The Python lab now incorporates the Phase 18 checks. Run both suites to evaluate the revision.
 
+[Phase 19](../features/recovery-continuity/README.md) tests a common recovery control around both Phase 18 services. Its [proposed recovery rules](../features/recovery-continuity/recovery-rules.md) extend the experiment. Draft 0.1 remains unchanged.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.

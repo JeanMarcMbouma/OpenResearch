@@ -10,7 +10,7 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 
 [Read the specification and run the lab](specification/README.md) · [Printable draft](specification/Choose-Check-Stop-0.1.pdf) · [Open questions](specification/unknowns.md)
 
-What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. Phase 18 tests this design in two independently written services. Both still permit reuse after a stale restore.
+What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. Phase 18 tested two independently written services. [Phase 19](features/recovery-continuity/README.md) adds a recovery check that preserves prior decisions while an independent record remains current.
 
 ### Research by feature
 
@@ -25,6 +25,7 @@ What happens if an application skips every client check? The first profile lets 
 | [Progressive exchange](features/progressive-exchange/README.md) · Phase 16 | Each accepted design can be exported immediately. Protecting both final pieces stops a three-for-three swap after two each. | Test whether both people prefer the result to working alone on separate devices |
 | [Client banking](features/client-banking/README.md) · Phase 17 | A customer can check a bill privately through their existing bank. A match gives the caller no right to data or payment. | Compare private status checks with static advice using fictional records and accessible support |
 | [Enforcement portability](features/enforcement-portability/README.md) · Phase 18 | A separate Node.js service preserved the tested release and stop rules. Four differences led to tighter Python checks. Both services lost prior use after snapshot restoration. | Verify continuity after restore and test a second storage design |
+| [Recovery continuity](features/recovery-continuity/README.md) · Phase 19 | A surviving record of the latest commitment prevents a restored service from reactivating used or stopped grants. Restoring that record to an earlier state too defeats the protection. | Verify exclusive authority through partitions, leadership changes and loss of a whole recovery domain |
 
 ### Working rules
 

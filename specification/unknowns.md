@@ -16,6 +16,8 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 **Blocks deployment · Reliability engineering · C09–C10, C14.** Demonstrate continuity across backup restoration, failover, concurrent regions, stalled commits and clock uncertainty. Define the maximum decision age and acceptable pause. Revisit before selecting the production store. The lab’s restored snapshot permitted a second release.
 
+**Phase 19 update · Partly answered, still open.** [Recovery continuity](../features/recovery-continuity/README.md) preserves committed decisions across site restoration with a surviving, authoritative record of the latest state. If that record also rolls back, both spent and stopped grants can return. Test isolation, clock behaviour, network partitions and loss of the controlling service before relying on the design.
+
 ### U04. What does one status reveal?
 
 **Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.
