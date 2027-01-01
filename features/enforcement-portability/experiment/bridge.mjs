@@ -11,7 +11,8 @@ for await (const line of createInterface({ input: process.stdin })) {
       injected = true
       throw new Error('simulated interruption')
     }
-    if (fault === 'stall' && stage === 'before commit') {
+    if ((fault === 'stall' && stage === 'before commit') ||
+        (fault === 'late' && stage === 'after commit')) {
       injected = true
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1100)
     }

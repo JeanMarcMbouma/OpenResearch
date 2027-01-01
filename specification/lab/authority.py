@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 import sqlite3
+import time
 
 DENY = b"UNAVAILABLE\n"
 REQUEST = re.compile(rb"CCS/0\.1 CASE-STATUS/1 (C-[0-9]{4})\n")
@@ -59,10 +60,19 @@ def fixture(path):
         db.close()
 
 
+# Phase 18 experiment limits. These values have no production approval.
+MAX_DECISION_SECONDS = 1.0
+MAX_TICK = (1 << 53) - 1
+
+
+def identifier(value):
+    return type(value) is str and bool(value) and "\0" not in value
+
+
 def release(path, binding, request, clock, checkpoint=lambda stage: None):
     """Return only after commitment. Caller controls request bytes alone."""
     if (type(request) is not bytes or len(request)>64 or type(binding) is not Binding
-            or type(binding.session) is not str or type(binding.channel) is not str):
+            or not identifier(binding.session) or not identifier(binding.channel)):
         return DENY
     match = REQUEST.fullmatch(request)
     if not match:
@@ -72,11 +82,12 @@ def release(path, binding, request, clock, checkpoint=lambda stage: None):
     try:
         db = open_store(path)
         db.execute("BEGIN IMMEDIATE")
+        deadline = time.monotonic() + MAX_DECISION_SECONDS
         now = clock()
-        if type(now) is not int:
+        if type(now) is not int or abs(now) > MAX_TICK:
             return DENY
         # Project only the approved status, plus internal keys for atomic accounting.
-        row = db.execute("""
+        rows = db.execute("""
           SELECT c.status, g.id, p.agency, p.resident, v.revision
           FROM sessions s
           JOIN principals p ON (p.agency,p.resident,p.epoch)=(s.agency,s.resident,s.epoch)
@@ -86,25 +97,35 @@ def release(path, binding, request, clock, checkpoint=lambda stage: None):
                          =(g.agency,g.resident,g.ref,g.revision)
           JOIN policy v ON v.id=1 AND v.revision=7 AND v.revision=g.policy_rev AND v.profile=g.operation
           WHERE s.id=? AND s.channel=? AND c.ref=? AND s.active=1 AND p.frozen=0
-            AND typeof(p.remaining)='integer' AND p.remaining>0 AND v.enabled=1
+            AND typeof(p.remaining)='integer' AND p.remaining BETWEEN 1 AND 2 AND v.enabled=1
+            AND typeof(p.epoch)='integer' AND typeof(g.revision)='integer'
+            AND typeof(p.agency)='text' AND length(p.agency)>0
+            AND typeof(p.resident)='text' AND length(p.resident)>0
+            AND typeof(g.id)='text' AND length(g.id)>0
             AND g.operation='CASE-STATUS/1' AND g.projection='status' AND g.purpose='self'
             AND g.state='active' AND typeof(s.until)='integer' AND typeof(g.starts)='integer'
             AND typeof(g.until)='integer' AND g.starts<=? AND ?<g.until AND ?<s.until
-        """,(binding.session,binding.channel,ref,now,now,now)).fetchone()
-        if not row or row[0] not in STATUSES:
+          LIMIT 2
+        """,(binding.session,binding.channel,ref,now,now,now)).fetchall()
+        if len(rows)!=1 or rows[0][0] not in STATUSES:
             return DENY
-        status,grant,agency,resident,revision=row
+        status,grant,agency,resident,revision=rows[0]
         if db.execute("UPDATE grants SET state='used' WHERE id=? AND state='active'",
                       (grant,)).rowcount!=1:
             return DENY
         if db.execute("UPDATE principals SET remaining=remaining-1 "
                       "WHERE agency=? AND resident=? AND remaining>0",(agency,resident)).rowcount!=1:
             return DENY
-        db.execute("INSERT INTO audit(operation,policy_rev,outcome) VALUES('CASE-STATUS/1',?,'used')",
-                   (revision,))
+        if db.execute("INSERT INTO audit(operation,policy_rev,outcome) VALUES('CASE-STATUS/1',?,'used')",
+                      (revision,)).rowcount!=1:
+            return DENY
         checkpoint("before commit")
+        if time.monotonic() >= deadline:
+            return DENY
         db.commit()
         checkpoint("after commit")
+        if time.monotonic() >= deadline:
+            return DENY
         return b"STATUS "+status.encode("ascii")+b"\n"
     except (sqlite3.Error, OSError, OverflowError, ValueError, TypeError, RuntimeError):
         return DENY
@@ -115,27 +136,34 @@ def release(path, binding, request, clock, checkpoint=lambda stage: None):
 
 def stop(path, binding, grant, clock):
     """Separate trusted control path. The data-plane request has no stop/issue verb."""
-    if (type(binding) is not Binding or type(binding.session) is not str
-            or type(binding.channel) is not str or type(grant) is not str):
+    if (type(binding) is not Binding or not identifier(binding.session)
+            or not identifier(binding.channel) or not identifier(grant)):
         return False
     db = None
     try:
         db = open_store(path)
         db.execute("BEGIN IMMEDIATE")
+        deadline = time.monotonic() + MAX_DECISION_SECONDS
         now = clock()
-        if type(now) is not int:
+        if type(now) is not int or abs(now) > MAX_TICK:
             return False
         updated=db.execute("""UPDATE grants SET state='stopped' WHERE id=? AND session=?
                              AND channel=? AND state='active' AND until>?
+                             AND typeof(until)='integer'
                              AND EXISTS (
                                SELECT 1 FROM sessions s JOIN principals p
                                ON (s.agency,s.resident,s.epoch)=(p.agency,p.resident,p.epoch)
                                WHERE (s.id,s.channel,s.agency,s.resident,s.epoch)=
                                 (grants.session,grants.channel,grants.agency,grants.resident,grants.epoch)
-                               AND s.active=1 AND s.until>? AND p.frozen=0)""",
+                               AND s.active=1 AND s.until>? AND p.frozen=0
+                               AND typeof(s.until)='integer' AND typeof(p.epoch)='integer'
+                               AND typeof(p.agency)='text' AND length(p.agency)>0
+                               AND typeof(p.resident)='text' AND length(p.resident)>0)""",
                            (grant,binding.session,binding.channel,now,now)).rowcount
+        if updated != 1 or time.monotonic() >= deadline:
+            return False
         db.commit()
-        return updated==1
+        return time.monotonic() < deadline
     except (sqlite3.Error, OSError, OverflowError, ValueError, TypeError, RuntimeError):
         return False  # Closure unconfirmed. Do not infer the grant is still active.
     finally:

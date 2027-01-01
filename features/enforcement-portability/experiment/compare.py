@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from pathlib import Path
+from itertools import product
 from tempfile import TemporaryDirectory
 from threading import Barrier
 import json
@@ -35,7 +36,7 @@ def python(path, binding=ONE, frame=FRAME, tick=120, grant=None, fault=None):
         if stage == fault:
             injected = True
             raise OSError('simulated interruption')
-        if fault == 'stall' and stage == 'before commit':
+        if (fault, stage) in [('stall', 'before commit'), ('late', 'after commit')]:
             injected = True
             time.sleep(1.1)
 
@@ -158,6 +159,7 @@ def policy(run):
                 for table, mutations in edits.items() for clause in mutations]
     failures += ['DROP TABLE '+table+';' for table in [*edits, 'audit']]
     failures += ["CREATE TRIGGER audit_off BEFORE INSERT ON audit BEGIN SELECT RAISE(ABORT,'offline'); END;"]
+    failures.append("CREATE TRIGGER audit_skip BEFORE INSERT ON audit BEGIN SELECT RAISE(IGNORE); END;")
     for sql in failures:
         with store(sql) as path:
             try:
@@ -177,6 +179,9 @@ def policy(run):
 
 def lifecycle(run):
     with store() as path:
+        expect(run, path, True, 'g1', grant='g1', tick=99)
+        expect(run, path, tick=100)
+    with store() as path:
         for args in [dict(tick=150),dict(binding=FOUR),dict(binding=None),dict(binding=('s1','d4'))]:
             expect(run, path, False, grant='g1', **args)
         expect(run, path, True, 'g1', grant='g1')
@@ -194,6 +199,47 @@ def lifecycle(run):
         expect(run, path)
         expect(run, path, False, grant='g1')
     print('  PASS stop scope, expiry, replay and prior use | identical unavailable replies across commit boundary')
+
+
+def sequences(run):
+    """All four-step traces over use and stop on two grants, for both budgets."""
+    count = 0
+    for units in (1, 2):
+        for actions in product(('use1','stop1','use4','stop4'), repeat=4):
+            with store(f'UPDATE principals SET remaining={units} WHERE rowid=1') as path:
+                active = {'g1', 'g4'}
+                remaining = units
+                for action in actions:
+                    grant = 'g' + action[-1]
+                    binding = ONE if grant == 'g1' else FOUR
+                    if action.startswith('stop'):
+                        ok = grant in active
+                        expect(run, path, ok, grant if ok else None, binding=binding, grant=grant)
+                    else:
+                        ok = grant in active and remaining > 0
+                        expect(run, path, YES if ok else NO, grant if ok else None, binding=binding)
+                        remaining -= int(ok)
+                    if ok:
+                        active.remove(grant)
+                count += 1
+    assert count == 512
+    print('  PASS 512 four-step traces | 2048 transitions checked')
+
+
+def projection(run):
+    # Evaluating the extra column of this test view always raises an error.
+    with store("""ALTER TABLE cases RENAME TO source_cases;
+              CREATE VIEW cases AS SELECT agency, ref, resident, revision, status,
+              abs(-9223372036854775808) AS private_note FROM source_cases;""") as path:
+        with closing(sqlite3.connect(path)) as db:
+            try:
+                db.execute("SELECT private_note FROM cases").fetchone()
+            except sqlite3.OperationalError as error:
+                assert 'overflow' in str(error)
+            else:
+                raise AssertionError("private field control did not fire")
+        expect(run, path, YES, 'g1')
+    print('  PASS status accessible without evaluating the private note')
 
 
 def races(left, right, label):
@@ -225,9 +271,8 @@ def races(left, right, label):
     print('PASS',label,'| 30 paired starts, both role orders | repeat, final unit, stop')
 
 
-def boundaries(run, is_node):
-    # These expectations reproduce LIMITS of the frozen builds, not approval criteria.
-    # The desired result in every probe is refusal with unchanged state.
+def boundaries(run):
+    # Each of the four original disagreements must now withhold without change.
     probes = [
         ('above fixture allowance', 'UPDATE principals SET remaining=3 WHERE rowid=1;'),
         ('empty grant identifier', "UPDATE grants SET id='' WHERE rowid=1;"),
@@ -240,23 +285,12 @@ def boundaries(run, is_node):
         schema = SQL.replace(', UNIQUE(session,ref)', '') if name.startswith('ambiguous') else SQL
         with store(sql, schema) as path:
             args = {'fault':'stall'} if name == 'delayed decision' else {}
-            before = state(path)
-            got = run(path, **args)
-            if is_node:
-                assert got == NO and state(path) == before, name
-            else:
-                assert got == YES, name
-                after = state(path)
-                # An ambiguous schema has no guaranteed choice of grant.
-                chosen = [r for r in after['grants'] if r[-1] == 'used']
-                assert len(chosen)==1
-                changed = next(i for i,r in enumerate(after['grants']) if r[-1]=='used')
-                assert changed == 0 or (changed == 4 and name.startswith('ambiguous'))
-                before['grants'][changed][-1] = 'used'
-                before['principals'][0][-1] -= 1
-                before['audit'].append([1,'CASE-STATUS/1',7,'used'])
-                assert before == after
-            print('  OBSERVE',name,'|',got.decode().strip())
+            expect(run, path, **args)
+            print('  PASS', name, '| withheld and unchanged')
+    with store() as path:
+        expect(run, path, NO, 'g1', fault='late')
+        expect(run, path)
+    print('  PASS delayed reply | withheld, still consumed')
     with store() as path:
         snapshot = path.read_bytes()
         expect(run, path, YES, 'g1')
@@ -276,15 +310,19 @@ if __name__ == '__main__':
         frames(first)
         policy(first)
         lifecycle(first)
+        projection(first)
+        sequences(first)
         races(first, second, 'Node / Node')
-        boundaries(first, True)
+        boundaries(first)
         if not sys.argv[1:]:
             sys.path.insert(0, str(LAB))
-            print('Frozen Python service')
+            print('Revised Python service')
             frames(python)
             policy(python)
             lifecycle(python)
+            projection(python)
+            sequences(python)
             races(python, python, 'Python / Python')
             races(first, python, 'Node / Python')
-            boundaries(python, False)
+            boundaries(python)
     print('RESEARCH ONLY | unresolved limits block equivalence and deployment')

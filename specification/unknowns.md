@@ -32,7 +32,9 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 ### U07. Can a second language preserve the service semantics?
 
-**Blocks each additional authority or binding · SDK maintainers · C08–C10, C18–C20.** Reproduce the complete state and fault suite through a second independently built service. Compare accepted bytes, denials, state transitions, errors and concurrent outcomes. Two tested clients currently share one resource model. Revisit before publishing an SDK or compatibility claim.
+**Blocks each additional authority or binding · SDK maintainers · C08–C10, C18–C20.** Reproduce the complete state and fault suite through a second independently built service. Compare accepted bytes, denials, state transitions, errors and concurrent outcomes. Revisit before publishing an SDK or compatibility claim.
+
+**Phase 18 update · Partly answered, still open.** [Two services](../features/enforcement-portability/README.md) now agree on the tested behaviour after four discrepancies led to corrections in Python. Both rely on SQLite and both repeat a release after stale restoration. Next evidence proposed includes independent review of the clarified limits, another storage implementation and evidence for U01–U05.
 
 ### U08. When may staff or another agency act?
 
