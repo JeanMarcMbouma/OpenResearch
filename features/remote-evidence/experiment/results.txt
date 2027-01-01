@@ -1,0 +1,79 @@
+Buyer checks offer | Seller checks request | Outcome
+selected | selected | recorded
+selected | chat | no readiness
+selected | mirrors | no readiness
+selected | different | no readiness
+selected | absent | no readiness
+selected | expired | no readiness
+selected | conflict | no readiness
+chat | selected | no opening
+chat | chat | no readiness
+chat | mirrors | no readiness
+chat | different | no readiness
+chat | absent | no readiness
+chat | expired | no readiness
+chat | conflict | no readiness
+mirrors | selected | no opening
+mirrors | chat | no readiness
+mirrors | mirrors | no readiness
+mirrors | different | no readiness
+mirrors | absent | no readiness
+mirrors | expired | no readiness
+mirrors | conflict | no readiness
+different | selected | no opening
+different | chat | no readiness
+different | mirrors | no readiness
+different | different | no readiness
+different | absent | no readiness
+different | expired | no readiness
+different | conflict | no readiness
+absent | selected | no opening
+absent | chat | no readiness
+absent | mirrors | no readiness
+absent | different | no readiness
+absent | absent | no readiness
+absent | expired | no readiness
+absent | conflict | no readiness
+expired | selected | no opening
+expired | chat | no readiness
+expired | mirrors | no readiness
+expired | different | no readiness
+expired | absent | no readiness
+expired | expired | no readiness
+expired | conflict | no readiness
+conflict | selected | no opening
+conflict | chat | no readiness
+conflict | mirrors | no readiness
+conflict | different | no readiness
+conflict | absent | no readiness
+conflict | expired | no readiness
+conflict | conflict | no readiness
+Matrix totals: {'recorded': 1, 'no readiness': 42, 'no opening': 6}
+
+Extra checks
+reroute | no readiness
+replace enquiry | no readiness
+offer withdrawn | no opening
+offer cutoff | no opening
+request withdrawn | no send
+request cutoff | no send
+just in time | recorded
+receipt lost | opening unknown to seller
+close first | closed
+delivery first | already delivered
+late | expired
+ack lost | delivery unknown to seller
+
+Optional display required
+current | recorded
+missing | no opening
+old | no opening
+elsewhere | no opening
+other attempt | no opening
+display cutoff | no opening
+
+Limits (expected acceptances)
+wrong seller | recorded
+wrong buyer | recorded
+both wrong | recorded
+different operator publishes the marker | recorded

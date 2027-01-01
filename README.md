@@ -11,6 +11,7 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 | Feature | Current finding | Next evidence needed |
 | --- | --- | --- |
 | [First contact](features/first-contact/README.md) · Phase 10 | A direct, mutual check can connect a particular encounter to one exchange under explicit assumptions. A remote stranger's own claims cannot establish an independent identity. | An accessible test with neighbouring pairs on separate devices |
+| [Remote evidence](features/remote-evidence/README.md) · Phase 11 | The key in a chosen offer can authorise one quote. A fresh change on a separately observed display establishes an event. Both can happen while someone else is typing. | Test whether people distinguish the offer, the observed event and the operator |
 
 ### Working rules
 
