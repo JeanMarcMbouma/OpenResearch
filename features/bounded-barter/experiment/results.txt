@@ -1,0 +1,16 @@
+32 two-encounter configurations | states 1456 | transitions 14560
+Stop after 0 through 6 handoffs in either direction | 14 prefixes checked
+Complete paths | 3 distinct tiles retained by each side | either side may start
+Zero first-release allowance on both sides | no exchange
+Consent, inventory, invalid and duplicate returns, turn order and final stop checked
+100 fresh aliases plus restarts | no second advance | prepaid reply still possible
+LIMIT Independent fresh ledgers allowed two unreturned first releases
+LIMIT Two mistaken approvals | unmatched count 0 | two tiles given up for no value
+Gross cap 2 blocked the third release despite two approvals
+Individual caps 0 to 3 in either order | 32 bilateral runs within limits
+Exit before commit | charged 0 | delivered to pipe 0
+Exit after commit | charged 1 | delivered to pipe 0
+Exit after handoff | charged 1 | delivered to pipe 1
+LIMIT Restoring a stale ledger permitted a second unreturned tile
+Missing ledger | suspended, no automatic replacement
+20 simultaneous first-release races | exactly one advance per trial

@@ -1,0 +1,16 @@
+Reachable model states 222 | transitions 3108 | inbox outcomes 6
+Process exit before commit | open | recovered closed
+Process exit after commit | open | recovered open
+Process exit before commit | quote | recovered open
+Process exit after commit | quote | recovered recorded
+Process exit before commit | stop | recovered open
+Process exit after commit | stop | recovered closed
+Rejected price inputs 27 | includes all 11 changed agreement fields
+LIMIT A signed one-penny claim consumed the slot | 100 replacements had no effect
+Consent, readiness, expiry, clock loss, missing state, replay and closure checked
+LIMIT A stale copy of the open database admitted a different price
+Eight paired runs | identical proposals and opening receipts | differences +250 / -250 pence
+Offline, identity required, independence required and decline | no proposal or slot
+Existing Node.js seller | signed 1250 pence recorded once
+20 concurrent trials | two prices | consistent final state
+20 concurrent trials | stop vs price | consistent final state
