@@ -13,6 +13,7 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 | [First contact](features/first-contact/README.md) · Phase 10 | A direct, mutual check can connect a particular encounter to one exchange under explicit assumptions. A remote stranger's own claims cannot establish an independent identity. | An accessible test with neighbouring pairs on separate devices |
 | [Remote evidence](features/remote-evidence/README.md) · Phase 11 | The key in a chosen offer can authorise one quote. A fresh change on a separately observed display establishes an event. Both can happen while someone else is typing. | Test whether people distinguish the offer, the observed event and the operator |
 | [Corroboration](features/corroboration/README.md) · Phase 12 | Multiple views can rule out a shared mistake within one encounter. Hidden common control can still fool the check. | Test whether people can identify a shared source before they rely on agreement |
+| [Source independence](features/source-independence/README.md) · Phase 13 | Controlling a shutter can test a specific dependency. The same observations can come from one controller or several. A detailed test record can reveal the setup. | Compare a physical fixture and a remote simulation with the same visible result |
 
 ### Working rules
 

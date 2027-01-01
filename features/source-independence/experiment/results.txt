@@ -1,0 +1,12 @@
+Layouts: 12 | reader arrangements per layout: 2 | paired traces identical: 12/12
+Distinct response patterns after each step: [1, 4, 12, 12, 12, 12]
+Same unlabelled pattern after rotating both label pairs: 12/12
+Limited lens finding with local control: 4/24 | remote alone: 0/24
+Changed readings withheld: 92
+LIMIT A camera-free script passes if falsely treated as locally controlled
+Compatible layouts by output | no disclosure | [12]
+Compatible layouts by output | limited finding only | [2, 10]
+Compatible layouts by output | pattern without labels | [2, 2, 2, 2, 4]
+Compatible layouts by output | full normalised pattern | [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+Phase 12 withheld opening in all four cases with an unresolved dependency
+Seven lifecycle and stale-input checks withheld the finding
