@@ -1,0 +1,58 @@
+Buyer sees Seller sees Result
+match      match      recorded
+match      different  withheld
+match      absent     withheld
+different  match      withheld
+different  different  withheld
+different  absent     withheld
+absent     match      withheld
+absent     different  withheld
+absent     absent     withheld
+PASS preview is inert
+PASS seller declines
+PASS missing seller approval
+PASS buyer declines
+PASS decline stays final
+PASS no send before opening
+PASS pending introduction expires
+PASS clock starts at opening
+PASS exact deadline refuses
+PASS buyer rejects changed version
+PASS seller rejects changed version
+PASS buyer rejects changed buyer role
+PASS seller rejects changed buyer role
+PASS buyer rejects changed buyer key
+PASS seller rejects changed buyer key
+PASS buyer rejects changed seller role
+PASS seller rejects changed seller role
+PASS buyer rejects changed seller key
+PASS seller rejects changed seller key
+PASS buyer rejects changed enquiry
+PASS seller rejects changed enquiry
+PASS buyer rejects changed inbox
+PASS seller rejects changed inbox
+PASS buyer rejects changed item
+PASS seller rejects changed item
+PASS buyer rejects changed action
+PASS seller rejects changed action
+PASS buyer rejects changed uses
+PASS seller rejects changed uses
+PASS buyer rejects changed duration
+PASS seller rejects changed duration
+PASS approval for another enquiry
+PASS fresh material
+PASS opening for another exchange
+PASS seller times out
+PASS separate price decision
+PASS leaving before send
+PASS amount must match
+PASS close before delivery
+PASS previous quote cannot transfer
+PASS delivery before close
+PASS identical retry
+PASS retry evidence expires
+PASS new inbox has no authority
+44 additional checks matched expectations
+LIMIT recorded despite mistaken selection of seller
+LIMIT recorded despite mistaken selection of buyer
+LIMIT recorded despite mistaken selection of both
