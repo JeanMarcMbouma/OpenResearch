@@ -1,0 +1,9 @@
+PASS 160 requests | 1 constant local response | no stdout, stderr, bank writes or Python audit events in handler
+LIMIT a simulated yes/no reply separates four private states into two groups
+PASS read/pay separation, account isolation, consent and freshness, 11 review fields, expiry, cancellation, changed destination and historical receipt
+PASS 360 event orders | 216 without a debit | 144 with exactly one
+PASS two forced process exits | identical missing replies | bank debits 0 and 1 | read-only reconciliation
+PASS 12 two-process races | concurrent confirmation, cancellation or freeze
+PASS two incident cycles | obsolete freeze and recovery refused | attempt history separated
+PASS same amount and destination held even with a second bill ID
+LIMIT a genuine second identical bill is held | a changed amount under another ID can post

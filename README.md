@@ -6,6 +6,12 @@ How can people agree to one useful interaction, check exactly what it allows and
 
 A buyer asks for one price. The seller needs a way to reply. Neither needs to join a shared directory, exchange phone numbers or open a permanent inbox.
 
+### Security layer · Draft 0.1
+
+[Read the specification and run the lab](specification/README.md) · [Printable draft](specification/Choose-Check-Stop-0.1.pdf) · [Open questions](specification/unknowns.md)
+
+What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. The draft includes two language adapters, a synthetic resource service and evidence that still blocks production use.
+
 ### Research by feature
 
 | Feature | Current finding | Next evidence needed |
@@ -17,6 +23,7 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 | [One unverified quote](features/limited-quote/README.md) · Phase 14 | Even when every source lies, the buyer can compare one stated amount privately. The inbox can limit its effects. It cannot guarantee the offer or the buyer's judgement. | Test whether people mistake a budget calculation for an endorsement |
 | [Bounded barter](features/bounded-barter/README.md) · Phase 15 | Two people can swap useful pieces if each can tolerate the worst interruption. A limit on total releases protects against mistaken judgements of value. | Test whether people understand total exposure after a plausible but worthless return |
 | [Progressive exchange](features/progressive-exchange/README.md) · Phase 16 | Each accepted design can be exported immediately. Protecting both final pieces stops a three-for-three swap after two each. | Test whether both people prefer the result to working alone on separate devices |
+| [Client banking](features/client-banking/README.md) · Phase 17 | A customer can check a bill privately through their existing bank. A match gives the caller no right to data or payment. | Compare private status checks with static advice using fictional records and accessible support |
 
 ### Working rules
 
