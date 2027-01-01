@@ -14,6 +14,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 19](../features/recovery-continuity/README.md) tests a common recovery control around both Phase 18 services. Its [proposed recovery rules](../features/recovery-continuity/recovery-rules.md) extend the experiment. Draft 0.1 remains unchanged.
 
+[Phase 20](../features/partition-safety/README.md) explores replacing a single control writer with three voting processes. See the [proposed decision rules](../features/partition-safety/decision-rules.md) for the safety conditions and the limits of the reduced profile.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.

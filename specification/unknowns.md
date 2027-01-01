@@ -18,6 +18,8 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 **Phase 19 update · Partly answered, still open.** [Recovery continuity](../features/recovery-continuity/README.md) preserves committed decisions across site restoration with a surviving, authoritative record of the latest state. If that record also rolls back, both spent and stopped grants can return. Test isolation, clock behaviour, network partitions and loss of the controlling service before relying on the design.
 
+**Phase 20 update · Partly answered, still open.** [Three voting processes](../features/partition-safety/README.md) preserved one history in the tested crash and partition schedules. Restoring one overlapping voter’s old disk under its former identity enabled conflicting decisions. Independent failure domains, trustworthy restart admission, membership changes, clocks and the full protected data path still need evidence.
+
 ### U04. What does one status reveal?
 
 **Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.
