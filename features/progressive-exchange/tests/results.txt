@@ -1,0 +1,16 @@
+PASS consent_and_conflicts
+PASS wrong_turn_and_format
+PASS replaced_input
+PASS stop_and_reentry
+PASS limits
+PASS interruptions
+PASS commit_and_stop
+PASS export_collision
+PASS contention
+PASS missing_storage
+10 safety groups passed | 3 process exits | 5 two-process release races
+PASS 512 policy pairs including order | counts by 0..6 deliveries [320, 48, 48, 32, 48, 8, 8]
+PASS both starters | 4 runs | 20 turn exports + 4 offline exports | exact pixels
+PASS fourth encounter refused | all three retained bands still export
+PASS matching payloads under changed limits | unauthenticated near-copy accepted as expected
+PASS Qt 5.15.15 | two windows | guarded and complete | cancel, retry, stop, PNG
