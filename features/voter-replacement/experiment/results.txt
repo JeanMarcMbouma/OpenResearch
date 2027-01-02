@@ -1,0 +1,13 @@
+PASS 6 replacements | absent, online and stale return x used and stopped grants
+PASS partial seal and activation | late old choice retained, learner and lone successor withheld
+PASS 10 acknowledgement replays after process restart | seals, approvals, installs, activation
+PASS 4 hidden acceptance histories | chosen or surviving pending use retained, no replay reply
+PASS delayed old proposal and committed reply | only the earlier chosen reply may arrive
+PASS 6 concurrent races and all 4 approval patterns | one successor at most, split stays closed
+PASS missing, duplicate, modified and foreign evidence refused | 3 mixed pairs | marker scan
+PASS full 8-entry history | the surviving pair can proceed after any one new voter fails
+PASS either survivor can flag a dispute | visible conflict suspends replacement
+CONTROL highest ballot alone lost a stop | conflicting acceptance histories now block cutover
+PASS rollback of either journal alone | second retirement record blocked old majority
+LIMIT rollback of both journals on one continuing voter | both groups can release
+RESEARCH ONLY | fixed incumbent pair, no production or arbitrary-compromise assurance

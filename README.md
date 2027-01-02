@@ -10,7 +10,7 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 
 [Read the specification and run the lab](specification/README.md) · [Printable draft](specification/Choose-Check-Stop-0.1.pdf) · [Open questions](specification/unknowns.md)
 
-What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. Phase 18 tested two independently written services. [Phase 19](features/recovery-continuity/README.md) adds a recovery check that preserves prior decisions while an independent record remains current. [Phase 20](features/partition-safety/README.md) tests whether three voters can maintain that record together.
+What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. Phase 18 tested two independently written services. [Phase 19](features/recovery-continuity/README.md) adds a recovery check that preserves prior decisions while an independent record remains current. [Phase 20](features/partition-safety/README.md) tests whether three voters can maintain that record together. [Phase 21](features/voter-replacement/README.md) tests a change of membership while the old voter can return.
 
 ### Research by feature
 
@@ -27,6 +27,7 @@ What happens if an application skips every client check? The first profile lets 
 | [Enforcement portability](features/enforcement-portability/README.md) · Phase 18 | A separate Node.js service preserved the tested release and stop rules. Four differences led to tighter Python checks. Both services lost prior use after snapshot restoration. | Verify continuity after restore and test a second storage design |
 | [Recovery continuity](features/recovery-continuity/README.md) · Phase 19 | A surviving record of the latest commitment prevents a restored service from reactivating used or stopped grants. Restoring that record to an earlier state too defeats the protection. | Verify exclusive authority through partitions, leadership changes and loss of a whole recovery domain |
 | [Partition safety](features/partition-safety/README.md) · Phase 20 | Two of three voters preserved one ordered history through tested partitions and concurrent takeovers. Losing a voter’s durable history can defeat this guarantee. | Demonstrate safe voter replacement and independent failure domains without an unauthorised restart |
+| [Voter replacement](features/voter-replacement/README.md) · Phase 21 | Two trusted continuing voters can retire the old group and jointly admit one fresh replacement. Disputed history blocks the change. Restoring both retirement records on one survivor can revive the old group. | Verify durable retirement across independent failure domains and evaluate a fault model with a dishonest voter |
 
 ### Working rules
 

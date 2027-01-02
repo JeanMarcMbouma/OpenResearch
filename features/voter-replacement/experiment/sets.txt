@@ -1,0 +1,6 @@
+INTERSECTION 2 of 3 | one conflicting pair possible if C supports both choices
+INTERSECTION 3 of 4 | each pair shares an honest signer with at most one dishonest
+CONTROL 2 of 9 old/new pairings are disjoint without a handover
+FENCE old majorities left after zero, one or both continuing members seal: 3, 1, 0
+ROLLBACK 7 of 16 marker patterns permit an old majority | all lose both markers on A or B
+CHOICE 2 of 9 approval patterns admit a successor | 7 block | none admit both

@@ -16,6 +16,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 20](../features/partition-safety/README.md) explores replacing a single control writer with three voting processes. See the [proposed decision rules](../features/partition-safety/decision-rules.md) for the safety conditions and the limits of the reduced profile.
 
+[Phase 21](../features/voter-replacement/README.md) tests a single membership change. The [proposed replacement rules](../features/voter-replacement/replacement-rules.md) distinguish failure, stale restoration and suspected compromise.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.
