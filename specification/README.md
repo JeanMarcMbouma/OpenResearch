@@ -28,6 +28,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 26](../features/distributed-lab/README.md) tests two-stage voting over authenticated connections and records when a restored group can repeat a release. The [five-host field trial](../features/distributed-lab/field-trial.md) remains open.
 
+[Phase 27](../features/witness-continuity/README.md) tests whether separate witnesses can preserve restrictions through voter rollback. The [proposed rules](../features/witness-continuity/rules.md) distinguish compact evidence from the state needed to resume.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.

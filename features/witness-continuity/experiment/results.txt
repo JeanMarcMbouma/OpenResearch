@@ -1,0 +1,10 @@
+PASS four successive paired outages | certified parent recovered laggards, shared budget held, g2 worked
+PASS ABC to ABD | both overlapping voters rolled back, 0 or 1 overlapping witness lost, no repeat
+CONTROL JKL to JKM | restoring both overlapping witnesses as well repeated disclosure
+PASS complete voter rollback and two restored record files | both quorums required, no repeat
+CONTROL a resource bypassing witnesses disclosed the status again
+PASS longer voter forks omitting a witnessed stop or freeze refused with absent or wrong parent proof
+PASS interruption before record commit | restart, exact receipt repair and no repeat
+LIMIT the grant can be consumed without a delivered reply
+PASS repeated identity, wrong role/root/key, replayed challenge and four malformed transition proofs refused
+STALL two incompatible pairs remained locked | no authority to release or reset by timeout

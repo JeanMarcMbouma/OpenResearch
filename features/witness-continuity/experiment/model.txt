@@ -1,0 +1,6 @@
+2/4 | faulty 0 | 6/36 lack an honest overlap | enough other seats True
+3/4 | faulty 0 | 0/16 lack an honest overlap | enough other seats True
+3/4 | faulty 1 | 0/64 lack an honest overlap | enough other seats True
+3/4 | faulty 2 | 12/96 lack an honest overlap | enough other seats False
+4/4 | faulty 1 | 0/4 lack an honest overlap | enough other seats False
+5/7 | faulty 2 | 0/9261 lack an honest overlap | enough other seats True

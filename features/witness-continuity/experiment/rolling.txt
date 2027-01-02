@@ -1,0 +1,7 @@
+PASS four witnesses refused a fabricated use endorsed by all four voter keys after stop
+PASS 256 transitions | one 72-byte logical head per witness, no event list
+SIZE position 1 | current state and four witness signatures 837 B
+SIZE position 16 | current state and four witness signatures 838 B
+SIZE position 256 | current state and four witness signatures 840 B
+PASS restart from one surviving state copy | stopped use refused, unrelated use succeeded
+LIMIT synthetic voter signatures only | witnesses alone cannot restore lost state contents
