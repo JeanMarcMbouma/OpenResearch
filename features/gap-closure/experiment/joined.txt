@@ -1,0 +1,3 @@
+PASS both local files rolled back | stale receipt and fresh repeat refused by surviving group
+PASS live stop, freeze and missing third signature withhold status
+LIMIT external use may be consumed without a local reply | no automatic second release

@@ -12,6 +12,8 @@ A buyer asks for one price. The seller needs a way to reply. Neither needs to jo
 
 What happens if an application skips every client check? The first profile lets a resident see one status for their own case. The service holding the records enforces the limits. Phase 18 tested two independently written services. [Phase 19](features/recovery-continuity/README.md) adds a recovery check that preserves prior decisions while an independent record remains current. [Phase 20](features/partition-safety/README.md) tests whether three voters can maintain that record together. [Phase 21](features/voter-replacement/README.md) tests a change of membership while the old voter can return. [Phase 22](features/dishonest-voter/README.md) tests a voter that signs conflicting decisions or hides evidence. [Phase 23](features/view-recovery/README.md) tests recovery after a split vote or missing coordinator. [Phase 24](features/state-recovery/README.md) tests how a service recovers after losing its local history.
 
+[Phase 25](features/gap-closure/README.md) compares approaches for all ten open questions and tests compact recovery, live consumption and independent certificate verification.
+
 ### Research by feature
 
 | Feature | Current finding | Next evidence needed |
@@ -31,6 +33,7 @@ What happens if an application skips every client check? The first profile lets 
 | [One dishonest voter](features/dishonest-voter/README.md) · Phase 22 | Three of four signers preserved one history through one replacement under a single fault. Split votes can halt service. A second faulty seat can certify a conflict. | Resume after split votes while preserving a decision hidden by a previous coordinator |
 | [Recovering progress](features/view-recovery/README.md) · Phase 23 | A new two-stage vote recovered a split and a hidden stop. All three honest workers learned the same result across 32 simulated schedules with eventual delivery. | Recover complete, current evidence when peers withhold records or local storage is lost |
 | [State recovery](features/state-recovery/README.md) · Phase 24 | An ordered, one-time marker let a wiped observer verify its history through a specific position. Three fresh head reports could still miss a stop. | Validate compact checkpoints and minimise how much historical evidence crosses the recovery boundary |
+| [Security gap review](features/gap-closure/README.md) · Phase 25 | A compact checkpoint preserved tested restrictions. A live check blocked repeat disclosure after joint local rollback. | Verify separate administration, real route isolation, safe migration and audit retention |
 
 ### Working rules
 
