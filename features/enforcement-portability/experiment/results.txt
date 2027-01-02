@@ -1,0 +1,28 @@
+Node service
+  PASS 4 grants + replay | 6 refusals | 5 bindings | 25 invalid inputs | 232 one-bit changes | agency isolation
+  PASS 43 state/storage refusals | time boundaries | private note variation | missing store
+  PASS stop scope, expiry, replay and prior use | identical unavailable replies across commit boundary
+  PASS status accessible without evaluating the private note
+  PASS 512 four-step traces | 2048 transitions checked
+PASS Node / Node | 30 paired starts, both role orders | repeat, final unit, stop
+  PASS above fixture allowance | withheld and unchanged
+  PASS empty grant identifier | withheld and unchanged
+  PASS ambiguous matching grants | withheld and unchanged
+  PASS delayed decision | withheld and unchanged
+  PASS delayed reply | withheld, still consumed
+  LIMIT restored snapshot permits repeat use
+Revised Python service
+  PASS 4 grants + replay | 6 refusals | 5 bindings | 25 invalid inputs | 232 one-bit changes | agency isolation
+  PASS 43 state/storage refusals | time boundaries | private note variation | missing store
+  PASS stop scope, expiry, replay and prior use | identical unavailable replies across commit boundary
+  PASS status accessible without evaluating the private note
+  PASS 512 four-step traces | 2048 transitions checked
+PASS Python / Python | 30 paired starts, both role orders | repeat, final unit, stop
+PASS Node / Python | 30 paired starts, both role orders | repeat, final unit, stop
+  PASS above fixture allowance | withheld and unchanged
+  PASS empty grant identifier | withheld and unchanged
+  PASS ambiguous matching grants | withheld and unchanged
+  PASS delayed decision | withheld and unchanged
+  PASS delayed reply | withheld, still consumed
+  LIMIT restored snapshot permits repeat use
+RESEARCH ONLY | unresolved limits block equivalence and deployment

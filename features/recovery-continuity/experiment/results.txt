@@ -1,0 +1,12 @@
+CONTROL unguarded Python | both used and stopped grants return after restore
+PASS 8 restore paths | two engines in both roles, restart, stale copy, repair, fresh access
+PASS 512 recovery histories | 64 action strings x 4 snapshot positions x 2 budgets
+PASS 20 abrupt process exits | 5 checkpoints x use/stop x 2 engines, opposite-engine recovery
+PASS 4 missing confirmations | outcomes differ across commit, no automatic replay
+PASS 9 continuity and data outages | no fallback, missing authority never recreated
+PASS 7 policy, session, freeze, deletion and ownership histories | invalid and regressed time denied
+PASS both engines | wrong status at same revision, owner or revision refused | sentinel scan
+PASS 40 cross-engine paired starts | use, last unit, stop, pause | delayed committed reply
+PASS 4 lost control acknowledgements | 2 stalled decision boundaries
+LIMIT rolling back the trusted head as well revives both spent and stopped authority
+RESEARCH ONLY | one simulated control writer, no distributed failover or production approval
