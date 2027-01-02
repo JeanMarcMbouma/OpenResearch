@@ -1,0 +1,11 @@
+PASS six checkpoint states | 1548 future transition comparisons through depth three
+PASS three storage receipts before pruning | later entry and separate audit survive restart
+PASS missing suffix detected against retained position | three intact replicas retain stop
+PASS two-custodian change control, frozen use, replay, sequence gaps and old reader refused
+LIMIT a release authorised before reader rotation can still arrive afterwards
+PASS Python and Node agree on 59 certificate cases | 52 refused, 6 valid controls, one unsafe control
+LIMIT three keys signing a false but well-formed checkpoint fooled both verifiers
+SIZE 10 denied attempts | 12 events | signed input 3780 B | checkpoint 1175 B | encrypted 1223 B
+SIZE 100 denied attempts | 103 events | signed input 31743 B | checkpoint 1177 B | encrypted 1225 B
+SIZE 1000 denied attempts | 1004 events | signed input 308466 B | checkpoint 1179 B | encrypted 1227 B
+PASS no per-attempt list in recovery package | test oracle and audit still grow
