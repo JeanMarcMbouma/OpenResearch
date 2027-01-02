@@ -43,6 +43,10 @@ The only status values are RECEIVED, IN_REVIEW and DECIDED. The final value reve
 
 The application should receive a platform-bound operation. The only input it chooses is a case reference. These examples run against the lab adapters when a test harness provides the exchange. The platform must keep the exchange private and supply it independently of form data, URLs and request headers. There is no production transport in this draft.
 
+C# · [SDK preview](../sdk/dotnet/README.md) · [Compiled example](../sdk/dotnet/samples/ResidentView.cs) · [Conformance evidence](../sdk/dotnet/evidence.md)
+
+Inject the bound `ICaseStatusClient` for the current resident context. Call `await cases.CheckAsync(reference, cancellationToken)` once per explicit request. Treat `CaseStatus.Unavailable` as an unconfirmed result even after cancellation.
+
 Python · [adapter](lab/client.py)
 
 ```python

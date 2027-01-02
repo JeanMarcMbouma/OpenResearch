@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/OpenResearch.ChooseCheckStop.csproj" />
+  <Project Path="tests/Conformance.csproj" />
+</Solution>
