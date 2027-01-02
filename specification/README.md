@@ -18,6 +18,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 21](../features/voter-replacement/README.md) tests a single membership change. The [proposed replacement rules](../features/voter-replacement/replacement-rules.md) distinguish failure, stale restoration and suspected compromise.
 
+[Phase 22](../features/dishonest-voter/README.md) tests four voters with one dishonest member. The [proposed history rules](../features/dishonest-voter/history-rules.md) cover competing decisions, withheld evidence and one membership change. A split can still block the service.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.

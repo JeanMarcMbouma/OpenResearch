@@ -22,6 +22,8 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 **Phase 21 update · Partly answered, still open.** [Voter replacement](../features/voter-replacement/README.md) preserves an agreed history during one membership change with two trusted survivors. Losing both retirement records on one survivor can revive the old group. Establish independence of retirement evidence, safe resolution of split approvals, secure admission of fresh keys and a tested response to dishonest voters before deployment.
 
+**Phase 22 update · Partly answered, still open.** [One dishonest voter](../features/dishonest-voter/README.md) could withhold progress but could not establish contradictory histories in the four-member tests. A second member losing its vote under the same key allowed conflicting certificates. Demonstrate safe recovery after split votes, durable evidence retrieval, independent fault boundaries and enforcement at the record service.
+
 ### U04. What does one status reveal?
 
 **Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.
