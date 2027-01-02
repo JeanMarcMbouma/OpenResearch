@@ -1,0 +1,7 @@
+ABC ABC faults A | pairs with no honest overlap 2 / 9
+ABCD ABCD faults A | pairs with no honest overlap 0 / 16
+ABCD ABCE faults A | pairs with no honest overlap 2 / 16
+ABCD ABCD faults AB | pairs with no honest overlap 2 / 16
+2/3 | 1 faulty | 400 assignments | 48 conflicting | 128 no decision
+3/4 | 1 faulty | 2000 assignments | 0 conflicting | 1552 no decision
+3/4 | 2 faulty | 6400 assignments | 192 conflicting | 3776 no decision

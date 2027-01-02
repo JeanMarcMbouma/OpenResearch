@@ -1,0 +1,11 @@
+CONTROL two signatures would certify both STOP and USE | both refused at three
+PASS hidden STOP and signed contradiction | stale reply, wrong grant and wrong ID withheld
+PASS terminal replacement | entrant required, retired seat excluded, grant g2 still usable
+PASS selected raw status and case markers absent from chain and worker files
+PASS each of four incumbents silent in turn | prior use, retry and shared allowance preserved
+STALL split honest locks plus silence | stop, use, replacement and unrelated grant blocked
+PASS continuing liar backs both candidates and both actions | only one of each certified
+PASS four signer subsets share one head | duplicates, wrong scope, role and edits refused
+PASS one disk lost in turn on A, B and C | no competing stop, use or successor certified
+LIMIT liar D plus loss of A's lock under its old key | both STOP and USE certified
+RESEARCH ONLY | permission history, one transition, no protected delivery or liveness guarantee
