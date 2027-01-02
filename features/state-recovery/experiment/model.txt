@@ -1,0 +1,7 @@
+PASS 64 choices of faulty seat, commit group and report group
+Honest overlap frequencies {0: 0, 1: 24, 2: 36, 3: 4}
+SQMI | stop in archive True | stopped by installation True
+QSMI | stop in archive True | stopped by installation True
+QMSI | stop in archive False | stopped by installation True
+QMIS | stop in archive False | stopped by installation False
+BOUND assumes one ordered chain | schedules are not probabilities

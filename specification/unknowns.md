@@ -26,6 +26,8 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 **Phase 23 update · Partly answered, still open.** [Recovering progress](../features/view-recovery/README.md) preserved an undisclosed commit and recovered a split using two stages from the start. A complete result had to reach peers that had already advanced. Demonstrate authorised history retrieval, freshness after storage loss, reliable retransmission, independent operation and safe handling of a stalled legacy group.
 
+**Phase 24 update · Partly answered, still open.** [State recovery](../features/state-recovery/README.md) recovered a history through an ordered challenge despite one withholding peer. A later stop can already exist on delivery. Test compact checkpoints, bounded transfer, key revocation, independent trust bootstrap, deletion and loss of the last complete evidence supplier.
+
 ### U04. What does one status reveal?
 
 **Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.
