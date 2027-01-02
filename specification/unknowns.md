@@ -32,6 +32,8 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 **Phase 25 update · Partly answered, still open.** [Compact checkpoints and live consumption](../features/gap-closure/README.md) preserved the tested state after pruning and blocked repeated use after both local files rolled back while an external group retained consumption. Independently administered voting, end-to-end ordering, shared failure recovery and real deployment remain unverified.
 
+**Phase 26 update · Partly answered, still open.** [Networked voters and record service](../features/distributed-lab/README.md) preserved one use during each single-voter outage. After the overlap between two groups lost both histories under unchanged keys, a repeat succeeded without a retained receipt check. The check detected the rollback on one host. Verify independent administration, fresh external receipt retention, cross-site failures, recovery without a sole relay and delivery reconciliation in the [field trial](../features/distributed-lab/field-trial.md).
+
 ### U04. What does one status reveal?
 
 **Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.

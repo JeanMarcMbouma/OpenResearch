@@ -20,6 +20,8 @@ What happens if an application skips every client check? The first profile lets 
 
 [Phase 25](features/gap-closure/README.md) compares approaches for all ten open questions and tests compact recovery, live consumption and independent certificate verification.
 
+[Phase 26](features/distributed-lab/README.md) tests two-stage voting over authenticated connections and records when a restored group can repeat a release. The [five-host field trial](features/distributed-lab/field-trial.md) remains open.
+
 ### Research by feature
 
 | Feature | Current finding | Next evidence needed |
@@ -40,6 +42,7 @@ What happens if an application skips every client check? The first profile lets 
 | [Recovering progress](features/view-recovery/README.md) · Phase 23 | A new two-stage vote recovered a split and a hidden stop. All three honest workers learned the same result across 32 simulated schedules with eventual delivery. | Recover complete, current evidence when peers withhold records or local storage is lost |
 | [State recovery](features/state-recovery/README.md) · Phase 24 | An ordered, one-time marker let a wiped observer verify its history through a specific position. Three fresh head reports could still miss a stop. | Validate compact checkpoints and minimise how much historical evidence crosses the recovery boundary |
 | [Security gap review](features/gap-closure/README.md) · Phase 25 | A compact checkpoint preserved tested restrictions. A live check blocked repeat disclosure after joint local rollback. | Verify separate administration, real route isolation, safe migration and audit retention |
+| [Distributed lab](features/distributed-lab/README.md) · Phase 26 | One surviving decision prevented a repeat in the tested handover. Losing both overlapping histories allowed it. | Verify independent operators, receipt custody and real site failures |
 
 ### Working rules
 
