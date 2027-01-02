@@ -6,6 +6,12 @@ How can people agree to one useful interaction, check exactly what it allows and
 
 A buyer asks for one price. The seller needs a way to reply. Neither needs to join a shared directory, exchange phone numbers or open a permanent inbox.
 
+### C# SDK · 0.1.0-preview.1
+
+[Build the .NET 10 preview](sdk/dotnet/README.md) · [Application example](sdk/dotnet/samples/ResidentView.cs) · [Verification record](sdk/dotnet/evidence.md)
+
+The client exposes one operation for the synthetic resident profile. The record service retains control of access, use limits and revocation.
+
 ### Security layer · Draft 0.1
 
 [Read the specification and run the lab](specification/README.md) · [Printable draft](specification/Choose-Check-Stop-0.1.pdf) · [Open questions](specification/unknowns.md)

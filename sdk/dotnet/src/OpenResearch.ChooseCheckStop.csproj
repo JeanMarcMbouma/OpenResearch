@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>OpenResearch.ChooseCheckStop</PackageId>
+    <Authors>Open Research</Authors>
+    <Description>Research-only C# client for Choose, Check and Stop draft 0.1, CASE-STATUS/1. No production binding.</Description>
+    <RepositoryUrl>https://github.com/JeanMarcMbouma/OpenResearch</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

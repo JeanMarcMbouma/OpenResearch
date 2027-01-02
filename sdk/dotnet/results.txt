@@ -1,0 +1,18 @@
+PASS OpenResearch.ChooseCheckStop 0.1.0-preview.1 | isolated net10.0 package consumer, compiled sample, no dependencies
+PASS 10000 exact request frames | 393174 invalid UTF-16 substitutions sent nothing
+PASS 12240 one-byte reply mutations, trailing NULs and oversized reply refused
+PASS safe default, multicast refusal, faults, cancellation before and during use, late result ignored
+PASS overlapping calls completed in reverse order without sharing results
+PASS unanswered asynchronous exchange timed out without a second call
+LIMIT a substituted C# exchange can fabricate a well-formed status
+PASS additional local adapter against all 40 vectors
+PASS incomplete, refuse-all, retrying and fabricated result sets rejected
+PASS 40 vectors per client | Python and Node.js | exact requests, call counts and typed results
+PASS 24 invalid direct frames plus missing context | no client checks required
+PASS 37 trusted-state and missing-table refusals | time boundaries and missing store
+PASS 30 races with separate SQLite connections | repeat, shared limit and stop
+PASS interruption before and after commit | early and late stop | no automatic retry
+LIMIT restored state can repeat a release | clients cannot authenticate a substituted transport
+PASS C# to Python authority | wrong owner refused, use committed once, replay refused
+PASS lost committed reply | unavailable, no automatic retry, spent grant stayed spent
+RESEARCH ONLY | no production binding or release approval

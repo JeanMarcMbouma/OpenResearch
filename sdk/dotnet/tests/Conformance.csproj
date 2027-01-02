@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../samples/ResidentView.cs" Link="ResidentView.cs" />
+    <ProjectReference Include="../src/OpenResearch.ChooseCheckStop.csproj" Condition="'$(TestPackage)' != 'true'" />
+    <PackageReference Include="OpenResearch.ChooseCheckStop" Version="[$(Version)]" Condition="'$(TestPackage)' == 'true'" />
+  </ItemGroup>
+</Project>
