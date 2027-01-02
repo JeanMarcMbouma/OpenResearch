@@ -20,6 +20,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 22](../features/dishonest-voter/README.md) tests four voters with one dishonest member. The [proposed history rules](../features/dishonest-voter/history-rules.md) cover competing decisions, withheld evidence and one membership change. A split can still block the service.
 
+[Phase 23](../features/view-recovery/README.md) tests a separate two-stage protocol for recovering progress after disagreement. The [proposed coordinator change rules](../features/view-recovery/view-rules.md) preserve hidden decisions. They cannot unlock a stalled Phase 22 group.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.

@@ -1,0 +1,8 @@
+PASS split 2:1 prepares | A disappears, BCD confirm stop and approve unrelated use
+PASS hidden ABC commit | one honest witness suffices, original stop survives to view 3
+PASS restarts, delayed certificate, unchanged parent and five privacy marker checks
+PASS old prepare cannot finalise after reports | same stop retried at next position
+PASS two prepared values from different views | highest wins, prior use distinguished
+PASS ten invalid proposals plus wrong leader, legacy, mixed view, role and identity checks
+PASS recovered replacement E over F | old roster excluded, prior stop still effective
+PASS two pairs cannot progress alone | three members complete after healing

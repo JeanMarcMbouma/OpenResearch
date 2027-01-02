@@ -24,6 +24,8 @@ This register is informative. The roles below are proposed reviewers. No appoint
 
 **Phase 22 update · Partly answered, still open.** [One dishonest voter](../features/dishonest-voter/README.md) could withhold progress but could not establish contradictory histories in the four-member tests. A second member losing its vote under the same key allowed conflicting certificates. Demonstrate safe recovery after split votes, durable evidence retrieval, independent fault boundaries and enforcement at the record service.
 
+**Phase 23 update · Partly answered, still open.** [Recovering progress](../features/view-recovery/README.md) preserved an undisclosed commit and recovered a split using two stages from the start. A complete result had to reach peers that had already advanced. Demonstrate authorised history retrieval, freshness after storage loss, reliable retransmission, independent operation and safe handling of a stalled legacy group.
+
 ### U04. What does one status reveal?
 
 **Blocks this profile · Data owner and privacy · C01, C11, C15–C17.** Classify the status itself. Measure disclosure through repeated queries, combinations, cache differences, timing, logs and support tools. Set justified release, rate, retention and deletion limits. Revisit per dataset and before publication or linkage.
