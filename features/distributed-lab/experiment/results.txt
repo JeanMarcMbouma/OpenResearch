@@ -1,0 +1,16 @@
+PASS 12 wrong routes and 4 untrusted drivers failed | 4 authenticated peers and CLI trial succeeded
+PASS 4/4 voter outages | one release, dual local restore, stale and fresh repeats refused
+PASS 4/4 pending R refusals, S imports, unrelated g2 uses and returning voter catch-ups
+LIMIT previously approved R packet arrived after rotation in 4/4 trials
+CHECK five literal markers and hex forms absent in scanned frames and 16 journals
+PASS successive disjoint two-voter groups stalled | unrelated work completed after healing
+PASS two concurrent resource copies with separate locks | one status, one refusal, no repeat
+PASS hidden stop and hidden use carried after B restart and A loss | neither released to new call
+PASS T exited after group use before local commit | replay refused, missing voter journal blocked startup
+LIMIT permission spent with delivery unknown
+PASS ABC to ABD with A rolled back | B supplied prefix, quorum restored, repeat denied
+CONTROL ABC to ABD with A and B rolled back | bypassing retained floor repeated disclosure
+PASS retained receipt check halted both stale groups and detected the conflicting prefix
+CONTROL restoring every voter and both local files under unchanged keys repeated disclosure
+PASS stalled live socket | three peers completed, resumed peer caught up
+RESEARCH ONLY | one host and one administrator | no deployment approval

@@ -26,6 +26,8 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 25](../features/gap-closure/README.md) adds compact state, independent verification and a live resource test under a separate profile. See the [ten-gap decision record](../features/gap-closure/decisions.md) and [operator study](../features/gap-closure/study.md).
 
+[Phase 26](../features/distributed-lab/README.md) tests two-stage voting over authenticated connections and records when a restored group can repeat a release. The [five-host field trial](../features/distributed-lab/field-trial.md) remains open.
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.
