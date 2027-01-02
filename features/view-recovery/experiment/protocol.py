@@ -10,6 +10,14 @@ READY = ["ready"]
 
 
 def initial(pins):
+    # Phase 24 opts in only through locally provisioned pins. Incoming
+    # operations cannot enable the extension on a Phase 23 worker.
+    if "R" in pins:
+        path = str(Path(__file__).resolve().parents[2] / "state-recovery" / "experiment")
+        if path not in sys.path:
+            sys.path.insert(0, path)
+        from marker24 import start
+        return start(pins)
     state = policy.genesis(pins)
     # Reuse the scoped policy, never the Phase 22 trust root or voting roles.
     state["root"] = digest(["CCS/23", state["root"]])
@@ -35,7 +43,12 @@ def leader(state, view):
 
 
 def ballot(pins, state, view, request):
-    body, after = policy.propose(pins, state, request)
+    if ("R" in pins and type(request) is list and request
+            and type(request[0]) is list and request[0][:1] == ["recover"]):
+        from marker24 import mark
+        body, after = mark(pins, state, request)
+    else:
+        body, after = policy.propose(pins, state, request)
     return [number(view), body], after
 
 

@@ -4,6 +4,8 @@
 
 This register is informative. The roles below are proposed reviewers. No appointments or risk acceptance are implied. All entries are open. An unresolved blocker keeps the relevant operation disabled. Evidence should be linked to a new decision record with the date, reviewer, requirement, exact version and residual risk.
 
+**Phase 25 review · 2 January 2027.** The [decision record](../features/gap-closure/decisions.md) maps all ten questions to alternatives, responsible reviewers and the evidence needed to resolve them. The [offline experiments](../features/gap-closure/experiment/README.md) add evidence for U01–U05 and U07. The [study protocol](../features/gap-closure/study.md) addresses U06 and U08–U10. All release decisions remain open.
+
 ### U01. Can a service reach the data another way?
 
 **Blocks deployment · Platform security · C02–C04.** Inventory the actual runtime identity, data stores, legacy routes, search indexes, support tools and backups. Require a permissions review and tests demonstrating that only the narrow route succeeds. Revisit whenever a route or service account changes.
@@ -25,6 +27,10 @@ This register is informative. The roles below are proposed reviewers. No appoint
 **Phase 22 update · Partly answered, still open.** [One dishonest voter](../features/dishonest-voter/README.md) could withhold progress but could not establish contradictory histories in the four-member tests. A second member losing its vote under the same key allowed conflicting certificates. Demonstrate safe recovery after split votes, durable evidence retrieval, independent fault boundaries and enforcement at the record service.
 
 **Phase 23 update · Partly answered, still open.** [Recovering progress](../features/view-recovery/README.md) preserved an undisclosed commit and recovered a split using two stages from the start. A complete result had to reach peers that had already advanced. Demonstrate authorised history retrieval, freshness after storage loss, reliable retransmission, independent operation and safe handling of a stalled legacy group.
+
+**Phase 24 update · Partly answered, still open.** [State recovery](../features/state-recovery/README.md) recovered a history through an ordered challenge despite one withholding peer. A later stop can already exist on delivery. Test compact checkpoints, bounded transfer, key revocation, independent trust bootstrap, deletion and loss of the last complete evidence supplier.
+
+**Phase 25 update · Partly answered, still open.** [Compact checkpoints and live consumption](../features/gap-closure/README.md) preserved the tested state after pruning and blocked repeated use after both local files rolled back while an external group retained consumption. Independently administered voting, end-to-end ordering, shared failure recovery and real deployment remain unverified.
 
 ### U04. What does one status reveal?
 

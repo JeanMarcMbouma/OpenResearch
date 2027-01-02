@@ -1,0 +1,6 @@
+PASS malformed requests, unsupported operations, misbound contexts, stale replies and clock uncertainty
+PASS changed revision, ownership, status, policy, freeze, generation, stop and failed audit with no consumption
+PASS child exited after commit before reply | reopened service refused replay, delivery unknown
+PASS two independent connections | one status returned, one refusal, third session blocked by shared budget
+PASS rollback of either file alone | resource and witness disagree, no status
+LIMIT rollback of both files repeats the release | same-host evidence cannot establish continuity

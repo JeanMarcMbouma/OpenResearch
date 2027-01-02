@@ -1,0 +1,4 @@
+CONTROL ordinary local runtime could open all eight synthetic files
+PASS Node permission mode refused all eight file opens | one narrow read succeeded
+PASS list, wrong reference and replay refused | one unit consumed and one event
+LIMIT runtime permissions only | copied files stand in for six alternate routes

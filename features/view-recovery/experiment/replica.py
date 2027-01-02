@@ -55,6 +55,11 @@ def transition(state, row, event):
 def respond(message):
     chain, event = vector(message, 2)
     state = verify(pins, chain)
+    if "R" in pins and type(event) is list and event[:1] in (["export"], ["poll"]):
+        from recovery import answer
+        result = db.execute("SELECT record FROM journal WHERE id='final'").fetchone()
+        saved = json.loads(result[0]) if result else []
+        return answer(pins, seat, key, saved, event)
     if event == ["learn", 0, None] or event == ["lookup", 0, None]:
         require(not state["waiting"] and seat in set(state["roster"]))
         with db:
