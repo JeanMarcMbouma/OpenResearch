@@ -1,0 +1,5 @@
+CONTROL no final relay | B and C finish, A advances too soon and remains unresolved
+PASS 32 schedules | each honest worker retained the same stop after restart
+RESULT final view counts {2: 8, 3: 14, 4: 8, 5: 2} | 27 early catch-ups | 6 learned by relay
+STALL no cross-worker delivery through tick 300 | no confirmed stop
+BOUND simulated timers and finite delay schedules only | no real-time guarantee
