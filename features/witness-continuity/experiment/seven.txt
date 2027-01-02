@@ -1,0 +1,4 @@
+PASS 5/7 with two absent per step | stop preserved and unrelated use certified
+PASS 5/7 with two overlapping histories lost | only 4 signed conflicting use
+PASS only 3 matched the parent locally | all 7 signed its certified successor, stale use refused
+CONTROL three overlapping histories lost | conflicting stop and use both certified
