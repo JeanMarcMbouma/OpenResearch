@@ -1,0 +1,17 @@
+PASS durable promises, duplicate accepts, conflicting same ballot, stale messages, missing disk
+PASS 6 two-plus-one partitions | every isolated origin withheld and could not confirm stop
+PASS 6 full splits and rotating majority orders | no local fallback, prior use retained
+PASS each of 3 processes offline in turn | surviving pair progressed, stale restart caught up
+PASS 24 abrupt exits | 4 boundaries x 6 voter orders, survivor restarted before takeover
+PASS a lone acceptance can also be adopted | no redelivery during catch-up
+PASS paused proposer before acceptance and after choice | stale votes refused, old reply may arrive
+PASS 2 one-way acknowledgement losses | chosen without a successful caller reply
+PASS freeze and generation change, policy, owner, channel and revision across partitions
+PASS 2 missing confirmations | no duplicate effect or automatic delivery
+PASS wrong bindings refused before voting | 3 stored files and decoded vote payloads scanned
+OBSERVED trials with no positive reply: 2 of 36
+PASS 36 competing takeover trials | same use, last shared unit, use against stop
+PASS 3 known disk losses kept offline | remaining pair required for progress
+CONTROL local-only decision would release after majority stop
+LIMIT rollback of the overlapping voting disk can revive a stopped or already used grant
+RESEARCH ONLY | bounded local schedules, no production approval

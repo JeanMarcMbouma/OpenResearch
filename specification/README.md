@@ -14,6 +14,18 @@ The design puts one enforcement service in front of each protected resource. It 
 
 [Phase 19](../features/recovery-continuity/README.md) tests a common recovery control around both Phase 18 services. Its [proposed recovery rules](../features/recovery-continuity/recovery-rules.md) extend the experiment. Draft 0.1 remains unchanged.
 
+[Phase 20](../features/partition-safety/README.md) explores replacing a single control writer with three voting processes. See the [proposed decision rules](../features/partition-safety/decision-rules.md) for the safety conditions and the limits of the reduced profile.
+
+[Phase 21](../features/voter-replacement/README.md) tests a single membership change. The [proposed replacement rules](../features/voter-replacement/replacement-rules.md) distinguish failure, stale restoration and suspected compromise.
+
+[Phase 22](../features/dishonest-voter/README.md) tests four voters with one dishonest member. The [proposed history rules](../features/dishonest-voter/history-rules.md) cover competing decisions, withheld evidence and one membership change. A split can still block the service.
+
+[Phase 23](../features/view-recovery/README.md) tests a separate two-stage protocol for recovering progress after disagreement. The [proposed coordinator change rules](../features/view-recovery/view-rules.md) preserve hidden decisions. They cannot unlock a stalled Phase 22 group.
+
+[Phase 24](../features/state-recovery/README.md) tests a nonvoting observer after storage loss. The [proposed state recovery rules](../features/state-recovery/recovery-rules.md) distinguish a complete history through a verified position from authority to approve a new use.
+
+[Phase 25](../features/gap-closure/README.md) adds compact state, independent verification and a live resource test under a separate profile. See the [ten-gap decision record](../features/gap-closure/decisions.md) and [operator study](../features/gap-closure/study.md).
+
 ## One useful operation
 
 A resident opens their agency’s established service and selects case C-0001. Two agencies in the exercise use that same reference. Neither the reference nor the fact that a caller knows it identifies the resident or selects the agency.
