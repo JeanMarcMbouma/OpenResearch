@@ -1,0 +1,2 @@
+MODEL 90720 two-ballot schedules | 0 conflicts | 9288 use | 81432 stop
+CONTROL ignoring prior accepted values | 4752 conflicting schedules

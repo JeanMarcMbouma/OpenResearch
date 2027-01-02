@@ -1,0 +1,9 @@
+CONTROL three fresh honest learned-head reports omit an already certified stop
+PASS A withholds | BCD recover stop first, marker second, unrelated use still works
+LIMIT stop commits in transit | position 1 still says open, live use denied, position 4 stopped
+PASS nine invalid encrypted histories rejected | scope, identity, tampering and replay checked
+PASS spent allowance retained | eight markers absent from transfer, archive bytes and progress
+PASS staged write rolled back | restart, prior archive, fresh challenge and total file loss
+PASS wiped D stays offline | E admitted, readiness and membership verified
+STALL D lost and A withholding | two voters cannot recover authority
+PASS 96 source orders across four faulty seats | stale source first in 24, no valid source stays pending

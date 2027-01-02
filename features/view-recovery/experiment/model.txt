@@ -1,0 +1,3 @@
+PASS 5 views | 19223 distinct end states | 63023 transitions | no fork
+CONTROL ignoring earlier evidence | conflicting decisions possible in two views
+BOUND two commands, three honest seats and one liar | no timing or delivery claim
